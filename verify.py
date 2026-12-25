@@ -7,12 +7,13 @@ Checks:
   3. Full forensic audit of all 512 original runs (orig_results_0..3.json.gz):
      completeness, finiteness, div_max, spectral-sum energy consistency, cumulative
      budget closure, severe resistive under-resolution (k_max/k_eta < 1, k_max/k_B < 1),
-     large n=72->n=96 grid drift, and truncation-induced decrease of F_ohm(>2) with Pm.
-  4. Full verification of all 48 DNS-resolved solve_fixed.cpp runs (n=48 and n=64)
-     plus dt/2 convergence run: exact kz=0 Hermitian symmetry, div u = div B = 0,
-     exact Parseval checks for J and omega, RK3 budget closure, F_tot = f_ohm * F_ohm,
-     threshold nesting monotonicity, non-Gaussian intermittency, spatial concentration,
-     and n=48->n=64 grid convergence.
+     large n=72->n=96 grid drift, and decrease of F_ohm(>2) with Pm under severe spectral pile-up.
+  4. Full verification of all 48 solve_fixed.cpp runs (n=48 and n=64; by the solver-header
+     criterion k_max*eta_K >= 1.5 and k_max*eta_B >= 1.5, only c0 and c1 are DNS-resolved
+     at n=64 while c2-c5 are marginally resolved) plus dt/2 convergence run: exact kz=0
+     Hermitian symmetry, div u = div B = 0, exact Parseval checks for J and omega, RK3
+     budget closure, F_tot = f_ohm * F_ohm, threshold nesting monotonicity, non-Gaussian
+     intermittency, spatial concentration, and n=48->n=64 grid shifts.
   5. Verification of C++ selftest/probe outputs (ideal-MHD RK3 3rd-order ratio ~8x).
   6. Cross-check of all recomputed ensemble numbers against summary.json.
   7. Eight fail-closed tamper tests perturbing real observables.
@@ -192,7 +193,7 @@ def check_orig_shards(orig_data):
         for ci in range(8)
     )
     assert min_jump_f2 > 0.30, f"Expected >30% grid jump on F_ohm(>2), got {min_jump_f2}"
-    # Verify unphysical truncation-driven decrease of F_ohm(>2) with Pm at n=96
+    # Verify decrease of F_ohm(>2) with Pm at n=96 in the under-resolved original ensemble
     for base_ci in (0, 4):
         seq = [stats[f"c{base_ci + u}_n96"]["F_ohm_mean"][0] for u in range(4)]
         assert seq[0] > seq[1] > seq[2] > seq[3], f"Expected monotone decrease with Pm: {seq}"
@@ -455,6 +456,20 @@ def main():
 
     ratio_orig, ratio_b0 = check_text_logs()
 
+    # Classify n=64 runs by solver-header criterion: k_max*eta_K >= 1.5 and k_max*eta_B >= 1.5
+    res_class_n64 = {}
+    for cid in range(6):
+        b = r64["stats"][f"c{cid}"]
+        ok = (b["kmax_over_keta"] >= 1.5) and (b["kmax_over_kB"] >= 1.5)
+        res_class_n64[f"c{cid}"] = "DNS-resolved" if ok else "marginally_resolved"
+    dns_resolved_ids = [cid for cid in range(6) if res_class_n64[f"c{cid}"] == "DNS-resolved"]
+    assert dns_resolved_ids == [0, 1], f"Unexpected DNS-resolved case list: {dns_resolved_ids}"
+    # Verify no n=48 case meets both >= 1.5 resolution criteria
+    for cid in range(6):
+        a = r48["stats"][f"c{cid}"]
+        assert not (a["kmax_over_keta"] >= 1.5 and a["kmax_over_kB"] >= 1.5), \
+            f"Unexpectedly resolved n=48 case c{cid}"
+
     # Cross-check summary.json
     with open(os.path.join(ROOT, "summary.json"), "r", encoding="utf-8") as f:
         summ = json.load(f)
@@ -467,6 +482,7 @@ def main():
         assert abs(sv["F_ohm_mean"][0] - v["F_ohm_mean"][0]) < 1e-6
         assert abs(sv["F_tot_mean"][0] - v["F_tot_mean"][0]) < 1e-6
         assert abs(sv["f_ohm_total"] - v["f_ohm_total"]) < 1e-6
+        assert summ["resolution_classification_n64"]["cases"][k] == res_class_n64[k]
     for k, v in r48["stats"].items():
         sv = summ["resolved_n48"][k]
         assert abs(sv["F_ohm_mean"][0] - v["F_ohm_mean"][0]) < 1e-6
@@ -497,24 +513,29 @@ def main():
               f"tail_b={s72['tail_k2Eb_kmax']:.3f}/{s96['tail_k2Eb_kmax']:.3f}, "
               f"F_ohm(>2)={s72['F_ohm_mean'][0]:.4f}->{s96['F_ohm_mean'][0]:.4f} ({jmp:+.1f}%)")
     print("-" * 72)
-    for lbl, rr in [("Resolved n=48 (24 runs)", r48), ("Resolved n=64 (24 runs)", r64)]:
+    for lbl, rr in [("solve_fixed n=48 (24 runs)", r48), ("solve_fixed n=64 (24 runs)", r64)]:
         print(f"{lbl}: max_herm={rr['max_herm']:.2e}, max_divu={rr['max_divu']:.2e}, "
               f"max_divb={rr['max_divb']:.2e}, max_pJ={rr['max_pJ']:.2e}, max_pw={rr['max_pw']:.2e}, "
               f"max_abs_berr={rr['max_abs_berr']:.2e}, max_ftot_diff={rr['max_ftot_diff']:.2e}")
-    print("Resolved n=48 -> n=64 comparison (t in [8, 20], 4 paired reps/case):")
+    print("solve_fixed n=48 -> n=64 comparison (t in [8, 20], 4 paired reps/case; header criterion kmax*eta_K, kmax*eta_B >= 1.5):")
+    print(f"  DNS-resolved at n=64: {['c' + str(i) for i in dns_resolved_ids]} | marginally resolved: {['c' + str(i) for i in range(6) if i not in dns_resolved_ids]} | n=48 meeting both >=1.5: none")
     for cid in range(6):
         a = r48["stats"][f"c{cid}"]
         b = r64["stats"][f"c{cid}"]
         d2 = 100.0 * (b["F_ohm_mean"][0] / a["F_ohm_mean"][0] - 1.0)
+        d3 = 100.0 * (b["F_ohm_mean"][1] / a["F_ohm_mean"][1] - 1.0)
         dt2 = 100.0 * (b["F_tot_mean"][0] / a["F_tot_mean"][0] - 1.0)
-        print(f"  c{cid} (B0={b['B0']:.1f}, kf={b['kf']:.0f}, Pm={b['Pm']:.1f}, ReL={b['Re_L']:.1f}, RmL={b['Rm_L']:.1f}): "
+        tag = "DNS-resolved" if res_class_n64[f"c{cid}"] == "DNS-resolved" else "marginally resolved"
+        print(f"  c{cid} [{tag}] (B0={b['B0']:.1f}, kf={b['kf']:.0f}, Pm={b['Pm']:.1f}, ReL={b['Re_L']:.1f}, RmL={b['Rm_L']:.1f}): "
               f"kmax/keta={b['kmax_over_keta']:.2f}, kmax/kB={b['kmax_over_kB']:.2f}, "
               f"tail(u,b)=({b['tail_k2Eu']:.4f},{b['tail_k2Eb']:.4f}), "
               f"f_ohm={b['f_ohm_total']:.4f}, Jk={b['J_kurtosis_ratio']:.3f}")
         print(f"     F_ohm(>2): {a['F_ohm_mean'][0]:.4f}->{b['F_ohm_mean'][0]:.4f}±{b['F_ohm_se'][0]:.4f} ({d2:+.1f}%) | "
+              f"F_ohm(>3): {a['F_ohm_mean'][1]:.4f}->{b['F_ohm_mean'][1]:.4f} ({d3:+.1f}%) | "
               f"V(>2)={b['V_frac_mean'][0]:.4f} (conc={b['concentration_2Jrms']:.2f}x) | "
               f"F_tot(>2): {a['F_tot_mean'][0]:.4f}->{b['F_tot_mean'][0]:.4f}±{b['F_tot_se'][0]:.4f} ({dt2:+.1f}%)")
         print(f"     F_ohm(>2,3,4,5) n=64: {[round(x, 5) for x in b['F_ohm_mean']]} | "
+              f"V(>2,3,4,5) n=64: {[round(x, 6) for x in b['V_frac_mean']]} | "
               f"F_tot(>2,3,4,5) n=64: {[round(x, 5) for x in b['F_tot_mean']]}")
     print("-" * 72)
     print(f"Tamper tests ({len(tamper)}/{len(tamper)} caught):")

@@ -2,7 +2,7 @@
   "problem": "PC-10640",
   "title": "Reconnection-mediated dissipation as a fraction of the turbulent energy cascade",
   "result_type": "partial_result",
-  "scope": "Grid-converged 3D periodic incompressible resistive-MHD current-sheet dissipation proxy (|J|>2,3,4,5 J_rms) with exact Parseval Ohmic/total partition, plus forensic resolution and solver audit of the original 512-run zero-guide-field dynamo ensemble (and shared fam00 solve.cpp). Does not resolve kinetic electron-only/ion-coupled reconnection, X-point topology, or species heating partition.",
+  "scope": "3D periodic incompressible resistive-MHD current-sheet dissipation proxy (|J|>2,3,4,5 J_rms) with exact Parseval Ohmic/total partition, plus forensic resolution and solver audit of the original 512-run zero-guide-field dynamo ensemble (and shared fam00 solve.cpp). By the solver-header criterion (k_max*eta_K >= 1.5 and k_max*eta_B >= 1.5), only c0 and c1 are DNS-resolved at n=64 while c2-c5 are marginally resolved (and none of c0-c5 meet both criteria at n=48). A |J|>2 J_rms mask identifies no reconnecting sheets (no X-points or topology change) and no exhaust outflows, so F_tot(>2) (and F_ohm(>2)) is neither an estimate of nor a bound on the reconnection-mediated dissipation fraction asked for in PC-10640. Does not resolve kinetic electron-only/ion-coupled reconnection, X-point topology, or species heating partition.",
   "gaussian_baseline": {
     "F_ohm_2345": [
       0.03478778050624185,
@@ -21,7 +21,7 @@
   "solver_fixes": [
     "Replaced 1st-order forward-Euler cumulative dissipation integrals (vis, res, fric) with matching 3rd-order Williamson RK3 integration, reducing forced cumulative energy budget errors by ~10-100x.",
     "Added exact Parseval dissipation rates (eps_nu, eps_eta), instantaneous Ohmic share f_ohm_total and f_ohm_diss, current-sheet volume fractions V_frac_2345, total-dissipation fractions F_tot_2345 = f_ohm_total * F_ohm_2345, and spectral resolution metrics (k_eta, k_B, kmax/k_eta, kmax/k_B, tail_k2Eu, tail_k2Eb).",
-    "Added optional uniform guide field B0*zhat (B0=0 reproduces original PC-10640 physics) enabling DNS-resolved statistically steady Alfv\u00e9nic MHD turbulence on n=48 and n=64 grids."
+    "Added optional uniform guide field B0*zhat (B0=0 reproduces original PC-10640 physics) enabling statistically steady Alfv\u00e9nic MHD turbulence on n=48 and n=64 grids (c0, c1 DNS-resolved and c2-c5 marginally resolved at n=64 under k_max*eta_K, k_max*eta_B >= 1.5)."
   ],
   "original_underresolved_audit": {
     "c0_n72": {
@@ -1429,5 +1429,31 @@
   "dt_half_n48_case0_rep0": {
     "budget_error_dt": -4.21841348e-05,
     "budget_error_dt_half": -5.00252464e-06
-  }
+  },
+  "resolution_classification_n64": {
+    "criterion": "kmax_over_keta >= 1.5 and kmax_over_kB >= 1.5",
+    "n48_meeting_both": [],
+    "n64_dns_resolved": [
+      "c0",
+      "c1"
+    ],
+    "n64_marginally_resolved": [
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "cases": {
+      "c0": "DNS-resolved",
+      "c1": "DNS-resolved",
+      "c2": "marginally_resolved",
+      "c3": "marginally_resolved",
+      "c4": "marginally_resolved",
+      "c5": "marginally_resolved"
+    }
+  },
+  "withdrawn_claims": [
+    "Withdrew \"sign reversal corrected\": original B0=0 dynamo ensemble and new B0=0.5 ensemble differ simultaneously in B0, Pm range ({1,2,4,8} vs {0.5,1,2}), viscosity (nu=0.005 vs 0.012-0.024), forcing eps (0.25 vs 0.15), and T (35 vs 20).",
+    "Removed numerical comparison of F_tot(>2) / F_ohm(>2) with ~1/5 of arXiv:2611.17450 (\"2-3x lower\", \"approaches\"); |J|>2 J_rms is neither an estimate of nor a bound on the PC-10640 reconnection-mediated fraction."
+  ]
 }

@@ -1,0 +1,10 @@
+std_init: t=0.000e+00 Eu=3.500e-01 Eb=2.000e-04 dParseval(u,B,w,J)=(7.930e-15,1.206e-14,3.343e-15,8.434e-15) div(u,B)=(3.538e-17,9.200e-19) herm=0.000e+00 budget_err=0.000e+00
+std_200 : t=4.425e+00 Eu=9.509e-01 Eb=1.547e-02 dParseval(u,B,w,J)=(2.685e-15,4.485e-15,5.278e-15,1.519e-15) div(u,B)=(3.237e-16,2.009e-17) herm=0.000e+00 budget_err=-3.393e-03
+ideal_MHD dt=0.01: t=1.0000e+00 dE/E0=-1.3478e-06 (Eu=2.4911e-01 Eb=3.5111e-01)
+ideal_MHD dt=0.005: t=1.0000e+00 dE/E0=-1.6889e-07 (Eu=2.4911e-01 Eb=3.5111e-01)
+dt_test ci=0 maxdt=2.5000e-02 t=5.0000e+00 vis=7.8063e-01 res=2.5332e-02 fric=0.0000e+00 budget_err=-3.7407e-03
+dt_test ci=0 maxdt=1.2500e-02 t=5.0000e+00 vis=7.9363e-01 res=2.6614e-02 fric=0.0000e+00 budget_err=-1.6167e-03
+dt_test ci=0 maxdt=6.2500e-03 t=5.0000e+00 vis=7.3112e-01 res=2.1684e-02 fric=0.0000e+00 budget_err=-5.8907e-04
+dt_test ci=4 maxdt=2.5000e-02 t=5.0000e+00 vis=1.1203e+00 res=2.9475e-02 fric=1.4601e-02 budget_err=1.6558e-03
+dt_test ci=4 maxdt=1.2500e-02 t=5.0000e+00 vis=1.1372e+00 res=3.0265e-02 fric=1.4723e-02 budget_err=9.1427e-04
+dt_test ci=4 maxdt=6.2500e-03 t=5.0000e+00 vis=1.1393e+00 res=3.1750e-02 fric=1.6402e-02 budget_err=4.8421e-04

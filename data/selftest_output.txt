@@ -1,0 +1,6 @@
+ideal_B0 dt=1.0000e-02 dE/E0=-2.4934e-06 Eu=3.0002e-01 Eb=2.9498e-01
+ideal_B0 dt=5.0000e-03 dE/E0=-3.1191e-07 Eu=3.0002e-01 Eb=2.9498e-01
+forced_RK3_budget kf=5 maxdt=2.5000e-02 vis=1.1184e+00 res=2.9682e-02 fric=1.4658e-02 budget_err=-3.5368e-04
+forced_RK3_budget kf=5 maxdt=1.2500e-02 vis=1.1361e+00 res=3.0420e-02 fric=1.4744e-02 budget_err=-4.9922e-05
+forced_RK3_budget kf=2 maxdt=2.5000e-02 vis=7.8471e-01 res=2.6006e-02 fric=0.0000e+00 budget_err=-7.7809e-04
+forced_RK3_budget kf=2 maxdt=1.2500e-02 vis=7.9484e-01 res=2.6798e-02 fric=0.0000e+00 budget_err=-2.2420e-04

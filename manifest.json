@@ -1,0 +1,101 @@
+{
+  "problem": "PC-10640",
+  "repo": "xiaohuang-6/pc-10640-reconnection-dissipation-fraction",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6121,
+      "sha256": "5445dcbdfcdaac82fdbe0f4c7655a418c1c6a139ba3740454308d4ff0f51d066"
+    },
+    {
+      "path": "check_output.txt",
+      "bytes": 4766,
+      "sha256": "fab05ae641d3a73af2862c46401f8ed1e6622aad459cd52a9e413cb6fdbef481"
+    },
+    {
+      "path": "log.md",
+      "bytes": 2413,
+      "sha256": "6ed945a779e35ae02e94d8b82ef4ad3d62ba9d18a7cc519a904212379b731774"
+    },
+    {
+      "path": "proof.md",
+      "bytes": 16599,
+      "sha256": "17ed5884dfc7fe1bc83cfdcd97aeaabfa2f5f524c306ba24798b72f70ab4bc5d"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 40721,
+      "sha256": "e91d764cd35095be2611deb99d1d5a04c8b0657299d9b9eae549963fead6650f"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 26208,
+      "sha256": "e8d764c28dc1d32c6f4e42d774a468268f798d7948ce3431852b4d01514718ed"
+    },
+    {
+      "path": "verify.sh",
+      "bytes": 74,
+      "sha256": "1c79bfc628993e304d5470bcd2b63902cc9afad659c7eca73a536c0108ff3c14"
+    },
+    {
+      "path": "data/dt_half_n48.json.gz",
+      "bytes": 8907,
+      "sha256": "35995be23fc8f7844df23a8604a2f7e5c53ef975fedec34b429b15b16d6866c6"
+    },
+    {
+      "path": "data/manifest.json",
+      "bytes": 1762,
+      "sha256": "05b89c0a909bf3a29d7835ade10269eae5f9b745564819bbcdcda2800845b1f1"
+    },
+    {
+      "path": "data/orig_probe_output.txt",
+      "bytes": 1183,
+      "sha256": "7483d8bac54fab635df75f8fe36a3c5d25981a1f63d47f8cdb07e6ca1f4524c7"
+    },
+    {
+      "path": "data/orig_results_0.json.gz",
+      "bytes": 3326771,
+      "sha256": "30cb40943562a09562a14c0a38223702a041cfbe820816b0a315cbe08707ab2c"
+    },
+    {
+      "path": "data/orig_results_1.json.gz",
+      "bytes": 3281033,
+      "sha256": "20f886855c49f51bb99605488d26abd96696b51a312e4569446735ab4ff63877"
+    },
+    {
+      "path": "data/orig_results_2.json.gz",
+      "bytes": 3352675,
+      "sha256": "3f6410f00c89c449856ada67558308da9f9bf5382e42061aec7875e6cff185ad"
+    },
+    {
+      "path": "data/orig_results_3.json.gz",
+      "bytes": 3271183,
+      "sha256": "5a11101e2f87526f5e4c4c7aebe5c302fe5db59b6cd45ff2fbb3f4e58a09e268"
+    },
+    {
+      "path": "data/resolved_n48.json.gz",
+      "bytes": 192403,
+      "sha256": "c510862792ff030ad11389c0c19120cda54b2ad61a55ad6e8df84f5dd5d7434a"
+    },
+    {
+      "path": "data/resolved_n64.json.gz",
+      "bytes": 223210,
+      "sha256": "9a4b027b64cb148d96d41f92eafa6106847b83ecb92506b0763d81cdbcedeab6"
+    },
+    {
+      "path": "data/selftest_output.txt",
+      "bytes": 574,
+      "sha256": "b2f8c10ca66e27be8e0d4811b55fb35d3b84b58ec6fcb67581f9b5197ab8a80e"
+    },
+    {
+      "path": "data/solve.cpp.gz",
+      "bytes": 5988,
+      "sha256": "fc86b9fac0d36898e63453862ea66323fe99c8096fd0259f72b9889d8ff463ed"
+    },
+    {
+      "path": "data/solve_fixed.cpp.gz",
+      "bytes": 6299,
+      "sha256": "ce569e92a1ad1d862874c7efd7851ed6f5b861377769b56b048b8125757d1bb1"
+    }
+  ]
+}
